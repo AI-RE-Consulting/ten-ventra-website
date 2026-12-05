@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import dynamic from "next/dynamic";
 import { useMotionValue } from "motion/react";
 import type mapboxgl from "mapbox-gl";
 import Lenis from "lenis";
@@ -10,7 +11,6 @@ import { createSettleDetector } from "@/lib/settle";
 import { easings } from "@/lib/easing";
 import { detectFallbackReason, supportsWebGL, type FallbackReason } from "@/lib/fallback";
 import { COPY } from "@/data/copy";
-import MapCanvas from "./MapCanvas";
 import Washes from "./Washes";
 import Nav from "./Nav";
 import ChapterDots from "./ChapterDots";
@@ -21,6 +21,10 @@ import ContactOverlay from "./ContactOverlay";
 import StaticFallback from "./StaticFallback";
 import type { PinLayerHandle } from "./PinLayer";
 
+// mapbox-gl is the heaviest thing on the page. Loading it as its own chunk keeps it
+// out of the first bundle, so the headline is interactive before the globe arrives.
+const MapCanvas = dynamic(() => import("./MapCanvas"), { ssr: false });
+
 const TRACK_VH_DESKTOP = 1200;
 const TRACK_VH_MOBILE = 920;
 
@@ -30,6 +34,10 @@ export default function Journey() {
   const onPinsRef = useRef<PinLayerHandle | null>(null);
   const lenisRef = useRef<Lenis | null>(null);
   const isMobileRef = useRef(false);
+  const trackRef = useRef<HTMLDivElement | null>(null);
+  // Scroll distance of the journey itself. The page continues below the track
+  // (HomeContent), so progress is measured against the track, not the document.
+  const trackLimitRef = useRef(0);
   const progress = useMotionValue(0);
   const [fallback, setFallback] = useState<FallbackReason | null | undefined>(undefined);
   const [trackVh, setTrackVh] = useState(TRACK_VH_DESKTOP);
@@ -59,6 +67,23 @@ export default function Journey() {
 
   useEffect(() => {
     if (fallback !== null) return;
+    const track = trackRef.current;
+    if (!track) return;
+    const measure = () => {
+      trackLimitRef.current = Math.max(0, track.offsetTop + track.offsetHeight - window.innerHeight);
+    };
+    measure();
+    const observer = new ResizeObserver(measure);
+    observer.observe(track);
+    window.addEventListener("resize", measure);
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("resize", measure);
+    };
+  }, [fallback]);
+
+  useEffect(() => {
+    if (fallback !== null) return;
     const lenis = new Lenis({ smoothWheel: true, lerp: 0.085 });
     lenisRef.current = lenis;
     const settled = createSettleDetector();
@@ -72,7 +97,8 @@ export default function Journey() {
       lenis.raf(time);
       const dt = Math.min(100, time - lastTime);
       lastTime = time;
-      const p = lenis.limit > 0 ? Math.min(1, Math.max(0, lenis.scroll / lenis.limit)) : 0;
+      const limit = trackLimitRef.current;
+      const p = limit > 0 ? Math.min(1, Math.max(0, lenis.scroll / limit)) : 0;
       progress.set(p);
 
       const map = mapRef.current;
@@ -96,7 +122,7 @@ export default function Journey() {
         if (target !== null) {
           snapping = true;
           snapDeadline = time + 1400; // snap duration 1.15s + margin
-          lenis.scrollTo(target * lenis.limit, {
+          lenis.scrollTo(target * limit, {
             duration: 1.15,
             easing: easings.outExpo,
             onComplete: () => {
@@ -119,10 +145,21 @@ export default function Journey() {
   const scrollToProgress = (p: number) => {
     const lenis = lenisRef.current;
     if (!lenis) return;
-    lenis.scrollTo(p * lenis.limit, { duration: 1.6, easing: easings.outExpo });
+    lenis.scrollTo(p * trackLimitRef.current, { duration: 1.6, easing: easings.outExpo });
   };
 
-  if (fallback === undefined) return <div className="fixed inset-0 bg-ink" />;
+  // Server render and first paint: the headline and nav exactly where the journey
+  // puts them, so the page has its text before any script runs and nothing moves
+  // when the journey takes over. The spacer gives the hero one screen of scroll.
+  if (fallback === undefined) {
+    return (
+      <>
+        <Landing progress={progress} />
+        <Nav progress={progress} onContact={() => {}} />
+        <div className="h-dvh" aria-hidden />
+      </>
+    );
+  }
   if (fallback !== null) return <StaticFallback />;
 
   return (
@@ -163,7 +200,7 @@ export default function Journey() {
       <ContactOverlay progress={progress} />
       <Nav progress={progress} onContact={() => scrollToProgress(1)} />
       <ChapterDots progress={progress} onSelect={scrollToProgress} />
-      <div style={{ height: `${trackVh}vh` }} aria-hidden />
+      <div ref={trackRef} style={{ height: `${trackVh}vh` }} aria-hidden />
     </>
   );
 }

@@ -10,7 +10,7 @@ export default function StaticFallback() {
   const offProps = PROPERTIES.filter((p) => p.kind === "off");
   const onProps = PROPERTIES.filter((p) => p.kind === "on");
   return (
-    <main>
+    <>
       <section className="flex min-h-[70vh] flex-col items-center justify-center bg-ink px-6 text-center text-paper">
         <h1 className="max-w-3xl text-4xl font-semibold tracking-tight text-balance md:text-6xl">
           {COPY.landing.headline}
@@ -43,7 +43,7 @@ export default function StaticFallback() {
           />
         </div>
       </section>
-      <section className="bg-paper px-6 pb-16 text-ink">
+      <section className="bg-paper px-6 pb-24 text-ink">
         <div className="mx-auto max-w-md text-center">
           <h2 className="text-3xl font-semibold tracking-tight">{COPY.contact.title}</h2>
           <p className="mt-2 text-sm text-ink/60">{COPY.contact.intro}</p>
@@ -59,9 +59,8 @@ export default function StaticFallback() {
               {siteConfig.email}
             </a>
           </p>
-          <p className="mt-10 text-[10px] text-ink/40">{COPY.footer}</p>
         </div>
       </section>
-    </main>
+    </>
   );
 }

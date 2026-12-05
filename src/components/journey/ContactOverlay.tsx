@@ -1,7 +1,9 @@
 "use client";
 
+import Link from "next/link";
 import { motion, useTransform, type MotionValue } from "motion/react";
 import { COPY } from "@/data/copy";
+import { NAV_PAGES } from "@/data/content";
 import { siteConfig } from "@/config/site";
 import { mailtoHref } from "@/lib/mailto";
 
@@ -30,7 +32,20 @@ export default function ContactOverlay({ progress }: { progress: MotionValue<num
           </a>
         </p>
       </motion.div>
-      <p className="absolute bottom-5 text-[10px] text-ink/40">{COPY.footer}</p>
+      <div className="absolute inset-x-0 bottom-5 flex flex-col items-center gap-2 px-6">
+        <nav aria-label="More about Ten Ventra">
+          <ul className="flex flex-wrap justify-center gap-x-4 gap-y-1 text-[11px] text-ink/55">
+            {NAV_PAGES.map((p) => (
+              <li key={p.slug}>
+                <Link href={`/${p.slug}`} className="inline-block py-1 underline-offset-4 hover:text-ink hover:underline">
+                  {p.nav}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
+        <p className="text-[10px] text-ink/40">{COPY.footer}</p>
+      </div>
     </motion.div>
   );
 }
