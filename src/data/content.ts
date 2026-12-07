@@ -3,7 +3,7 @@
 // assistants read this text, so every claim here must be true of the business
 // today. No client names, no pricing figures, no numbers that are not real.
 
-export const CONTENT_UPDATED = "2026-12-05"; // bump when the copy below changes (sitemap lastmod)
+export const CONTENT_UPDATED = "2026-12-07"; // bump when the copy below changes (sitemap lastmod)
 
 /** The one-paragraph answer to "what is Ten Ventra?". Reused verbatim so every surface agrees. */
 export const SUMMARY =
@@ -77,7 +77,7 @@ export const FAQS: Faq[] = [
   {
     id: "distress-signals",
     q: "What are distress signals?",
-    a: "Distress signals are public-record indicators that an owner may be open to selling: tax delinquency, liens, court filings, code violations, vacancy, loan maturity, a recent death on title and long hold periods. Ten Ventra scores each property on these signals alongside its buy-box fit.",
+    a: "Distress signals are public-record indicators that an owner may be open to selling: tax delinquency, liens, court filings, code violations, vacancy, loan maturity, a recent death on title and long hold periods. Ten Ventra scores each property on these signals alongside its buy box fit.",
   },
   {
     id: "skip-tracing",
@@ -131,7 +131,7 @@ export const HOW_IT_WORKS: Step[] = [
   },
   {
     title: "Off market: we find the owners and run the outreach",
-    text: "Every parcel is scanned, distress signals are layered on the ones that fit, owners are skip traced and outreach goes out by email and phone, with every touch tracked.",
+    text: "Every parcel is scanned, distress signals are layered on the ones that fit, owners are skip traced and outreach goes out across calls, emails, letters and texts, with every touch tracked.",
   },
   {
     title: "You get the deals worth pursuing",
@@ -174,7 +174,7 @@ export const PAGES: ContentPage[] = [
           },
           {
             title: "Ranking",
-            text: "Each property gets a buy-box score and a distress score, so the list is ranked by where to spend effort first.",
+            text: "Each property gets a buy box score and a distress score, so the list is ranked by where to spend effort first.",
           },
           {
             title: "Skip tracing",
@@ -182,7 +182,7 @@ export const PAGES: ContentPage[] = [
           },
           {
             title: "Outreach",
-            text: "We run the outreach by email and phone and track every touch. Owners who respond are passed to you.",
+            text: "We run the outreach across calls, emails, letters and texts and track every touch. Owners who respond are passed to you.",
           },
         ],
       },
@@ -234,7 +234,7 @@ export const PAGES: ContentPage[] = [
           },
           {
             title: "Deliver",
-            text: "Listings that fit arrive in your inbox, ranked by buy-box fit, with the reasons they matched.",
+            text: "Listings that fit arrive in your inbox, ranked by buy box fit, with the reasons they matched.",
           },
         ],
       },
@@ -249,7 +249,7 @@ export const PAGES: ContentPage[] = [
         heading: "What a match includes",
         bullets: [
           "The property and its key facts.",
-          "A buy-box score and the criteria it met.",
+          "A buy box score and the criteria it met.",
           "Feasibility findings where they apply, for example an ADU or lot-split report.",
           "A link to the live listing, so you can go straight to the listing agent.",
         ],

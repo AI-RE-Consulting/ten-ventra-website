@@ -54,9 +54,5 @@ depend mostly on other sites mentioning and linking to it.
 
 Noticed while working; not changed.
 
-- The journey copy in `src/data/copy.ts` writes "buy-box"; the new long-form
-  copy writes "buy box", which is how people search. Pick one.
-- The off-market rail copy lists outreach channels. Confirm the list against
-  current practice before it is quoted elsewhere.
 - `MapCanvas.tsx` treats a 401 as an immediate map error but not a 403, so a
   refused token waits out the 12-second watchdog before the fallback appears.

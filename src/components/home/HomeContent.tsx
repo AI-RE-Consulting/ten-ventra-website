@@ -12,7 +12,7 @@ const ENGINES = [
   {
     href: "/off-market-deal-sourcing",
     title: "Off-market deal sourcing",
-    text: "Every parcel in your market scanned against your buy box. Distress signals flag likely sellers, owners are skip traced and we run the outreach by email and phone.",
+    text: "Every parcel in your market scanned against your buy box. Distress signals flag likely sellers, owners are skip traced and we run the outreach across calls, emails, letters and texts.",
     cta: "How off-market sourcing works",
   },
   {

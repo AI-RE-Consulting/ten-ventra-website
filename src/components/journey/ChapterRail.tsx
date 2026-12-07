@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import type { Property } from "@/data/properties";
 import { COPY } from "@/data/copy";
 
-export const buyBox = (p: Property) => p.scores.find((s) => s.label === "Buy-box")?.value ?? 0;
+export const buyBox = (p: Property) => p.scores.find((s) => s.label === "Buy box")?.value ?? 0;
 const distress = (p: Property) => p.scores.find((s) => s.label === "Distress")?.value;
 export const rankProperties = (properties: Property[]) =>
   [...properties].sort((a, b) => buyBox(b) - buyBox(a));
@@ -205,7 +205,7 @@ export default function ChapterRail({
                 </span>
               </span>
               <span className="block text-right leading-tight whitespace-nowrap">
-                <span className="block text-[10.5px] font-semibold">Buy-box {buyBox(p)}</span>
+                <span className="block text-[10.5px] font-semibold">Buy box {buyBox(p)}</span>
                 {d !== undefined && (
                   <span className={`block text-[9.5px] ${dark ? "text-paper/50" : "text-ink/50"}`}>
                     Distress {d}

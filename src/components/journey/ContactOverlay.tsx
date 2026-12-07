@@ -34,7 +34,7 @@ export default function ContactOverlay({ progress }: { progress: MotionValue<num
       </motion.div>
       <div className="absolute inset-x-0 bottom-5 flex flex-col items-center gap-2 px-6">
         <nav aria-label="More about Ten Ventra">
-          <ul className="flex flex-wrap justify-center gap-x-4 gap-y-1 text-[11px] text-ink/55">
+          <ul className="grid grid-cols-3 justify-items-center gap-x-4 gap-y-1 text-[11px] text-ink/55 sm:flex sm:flex-wrap sm:justify-center">
             {NAV_PAGES.map((p) => (
               <li key={p.slug}>
                 <Link href={`/${p.slug}`} className="inline-block py-1 underline-offset-4 hover:text-ink hover:underline">

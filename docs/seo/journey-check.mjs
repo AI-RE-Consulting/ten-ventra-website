@@ -34,7 +34,7 @@ const run = async () => {
         const track = [...document.querySelectorAll('main > div[aria-hidden]')].find(d => d.style.height);
         const canvas = document.querySelector('.mapboxgl-canvas');
         const vis = (sel, txt) => { const e=[...document.querySelectorAll(sel)].find(x=>x.textContent.includes(txt)); if(!e) return null; let o=1; for(let n=e;n;n=n.parentElement){o*=parseFloat(getComputedStyle(n).opacity)} return +o.toFixed(2); };
-        return { scrollY: Math.round(scrollY), docH: document.documentElement.scrollHeight, trackH: track?.offsetHeight, vh: innerHeight, map: !!canvas, h1: vis('h1','done for you'), contact: vis('h2','Tell us your buy-box'), offRail: vis('h2','Off Market'), whatTop: Math.round(document.querySelector('#what-heading').getBoundingClientRect().top) };
+        return { scrollY: Math.round(scrollY), docH: document.documentElement.scrollHeight, trackH: track?.offsetHeight, vh: innerHeight, map: !!canvas, h1: vis('h1','done for you'), contact: vis('h2','Tell us your buy box'), offRail: vis('h2','Off Market'), whatTop: Math.round(document.querySelector('#what-heading').getBoundingClientRect().top) };
       });
       console.log(name, label, JSON.stringify(s));
       return s;
