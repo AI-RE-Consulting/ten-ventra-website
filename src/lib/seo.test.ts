@@ -43,7 +43,7 @@ describe("content pages", () => {
 });
 
 describe("public copy", () => {
-  // The site is not a licensed brokerage and publishes no fees; keep both out of crawlable text.
+  // Two standing rules for public copy (docs/seo/README.md): no "brokerage", no prices.
   it("never calls the company a brokerage and never quotes a price", () => {
     const text = llmsFullTxt() + siteConfig.description;
     expect(text).not.toMatch(/brokerage/i);

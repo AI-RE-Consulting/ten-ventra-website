@@ -29,6 +29,8 @@ pnpm build
 
 ## Search and AI discoverability
 
+Handoff notes, verification steps and the remaining work are in [`docs/seo/`](docs/seo/README.md).
+
 The journey is client-rendered, so the text that search engines and AI assistants
 read is produced on the server:
 
