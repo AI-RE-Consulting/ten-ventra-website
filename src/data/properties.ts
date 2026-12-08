@@ -98,7 +98,7 @@ export const PROPERTIES: Property[] = [
   {
     id: "off-4",
     kind: "off",
-    lng: -118.2987,
+    lng: -118.3105,
     lat: 34.0317,
     address: "2536 S Normandie Ave",
     cityState: "Los Angeles, CA 90007",

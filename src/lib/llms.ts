@@ -4,7 +4,6 @@ import { siteConfig } from "@/config/site";
 import {
   FAQS,
   NAV_PAGES,
-  POSITIONING,
   SUMMARY,
   faqsFor,
   type ContentPage,
@@ -45,7 +44,7 @@ export function llmsTxt(): string {
     `> ${SUMMARY}`,
     [
       `- Company: ${siteConfig.legalName}`,
-      `- What it does: done-for-you on-market and off-market real estate deal sourcing, built around each investor's buy box. ${POSITIONING}`,
+      `- What it does: done-for-you on-market and off-market real estate deal sourcing, built from scratch around each investor's buy box.`,
       "- Who it is for: sponsors, private equity real estate firms, developers, family offices and independent operators in the United States.",
       "- Asset types: multifamily, land and development sites; commercial property where the buy box calls for it.",
       `- How to start: email ${siteConfig.email} with your buy box (markets, asset types, price range, strategy, must-haves).`,
@@ -66,7 +65,7 @@ export function llmsFullTxt(): string {
   return [
     `# ${siteConfig.name}`,
     `> ${SUMMARY}`,
-    `${POSITIONING} Contact: ${siteConfig.email}. Website: ${siteConfig.url}`,
+    `Contact: ${siteConfig.email}. Website: ${siteConfig.url}`,
     ...pages.map((p) => pageMarkdown(p, "##")),
     "## Frequently asked questions",
     `Source: ${absoluteUrl("/faq")}`,

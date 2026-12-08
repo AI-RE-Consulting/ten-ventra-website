@@ -61,7 +61,7 @@ describe("structured data", () => {
   });
 
   it("cannot break out of its script tag", () => {
-    const out = jsonLdScript([faqJsonLd([{ id: "x", q: "</script><script>alert(1)", a: "a" }])]);
+    const out = jsonLdScript([faqJsonLd([{ id: "x", group: "company", q: "</script><script>alert(1)", a: "a" }])]);
     expect(out).not.toContain("<");
     expect(JSON.parse(out)["@graph"][0].mainEntity[0].name).toBe("</script><script>alert(1)");
   });

@@ -7,29 +7,21 @@ export const COPY = {
     sub: "Tell us your buy box. We find the opportunities, start the conversations, and bring you the deals worth pursuing.",
     scrollCue: "Scroll",
   },
-  dive: {
-    line: "Every deal starts with your buy box.", // chosen 2026-08-13
-  },
   offMarket: {
     title: "Off Market",
     // Rail sub-line: the machine. Approach sub-line: the story. Keep them distinct.
     sub: "Proprietary skip-tracing and automated outreach across calls, emails, letters and texts. Every touch tracked.",
-    approach: "Off market, we run the outreach.", // shown before the California zoom
+    approach: "Off market, we run the outreach.", // shown during the dive into Los Angeles
     approachSub: "Skip tracing, distress data, real conversations.", // list style per Lorenzo
   },
   onMarket: {
     title: "On Market",
-    sub: "All newly listed deals, collected the moment they hit the market and matched against your buy box.",
-    approach: "On market, we deliver the moment a property lists.", // shown during the Phoenix approach
-    approachSub: "Every new listing, filtered to your buy box, in your inbox.",
-  },
-  ascend: {
-    line: "One dedicated team. Both markets.", // chosen 2026-08-13
+    sub: "Each match arrives scored against your buy box, with the reasons it fits.",
+    approach: "On market, you hear within hours of a listing.", // shown during the Phoenix approach
+    approachSub: "Checked four times a day. Only the fits reach your inbox.",
   },
   rail: {
     rankedSuffix: "Ranked by buy box fit", // COPY-TBD
-    skipTrace: "Skip trace owner", // COPY-TBD
-    viewListing: "View listing", // COPY-TBD
   },
   contact: {
     // Mirrors the live tenventra.ai contact pattern: no form, one mailto button.

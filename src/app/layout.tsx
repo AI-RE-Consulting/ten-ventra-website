@@ -1,11 +1,14 @@
 import type { Metadata, Viewport } from "next";
-import { Inter } from "next/font/google";
+import { Inter, Newsreader } from "next/font/google";
 import JsonLd from "@/components/site/JsonLd";
+import SiteAnalytics from "@/components/site/SiteAnalytics";
 import { siteConfig } from "@/config/site";
 import { organizationJsonLd, websiteJsonLd } from "@/lib/seo";
 import "./globals.css";
 
 const inter = Inter({ variable: "--font-inter", subsets: ["latin"] });
+// Display face for headlines. Swap the family here to change it site-wide.
+const display = Newsreader({ variable: "--font-newsreader", subsets: ["latin"], axes: ["opsz"] });
 
 const title = `${siteConfig.name} | ${siteConfig.tagline}`;
 
@@ -57,10 +60,11 @@ export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={`${inter.variable} antialiased`}>
+    <html lang="en" className={`${inter.variable} ${display.variable} antialiased`}>
       <body className="bg-ink text-paper font-sans">
         <JsonLd nodes={[organizationJsonLd(), websiteJsonLd()]} />
         {children}
+        <SiteAnalytics />
       </body>
     </html>
   );

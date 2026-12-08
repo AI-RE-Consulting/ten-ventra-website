@@ -1,15 +1,13 @@
 import { describe, it, expect } from "vitest";
-import { CHAPTERS, THEME_FLIP_AT, themeAt, nearestRestIndex, snapTarget } from "@/lib/chapters";
+import { CHAPTERS, themeAt, nearestRestIndex, snapTarget } from "@/lib/chapters";
 
 describe("CHAPTERS", () => {
   it("has the four spec rest points in order", () => {
     expect(CHAPTERS.map((c) => c.rest)).toEqual([0, 0.34, 0.66, 1]);
   });
 
-  it("dark chapters precede the flip, light chapters follow it", () => {
-    for (const c of CHAPTERS) {
-      expect(c.theme).toBe(c.rest < THEME_FLIP_AT ? "dark" : "light");
-    }
+  it("gives each chapter the theme in force at its rest", () => {
+    for (const c of CHAPTERS) expect(c.theme).toBe(themeAt(c.rest));
   });
 });
 
@@ -17,6 +15,11 @@ describe("themeAt", () => {
   it("flips at THEME_FLIP_AT", () => {
     expect(themeAt(0.54)).toBe("dark");
     expect(themeAt(0.56)).toBe("light");
+  });
+
+  it("returns to dark for the end of the journey", () => {
+    expect(themeAt(0.8)).toBe("light");
+    expect(themeAt(0.9)).toBe("dark");
   });
 });
 
@@ -31,8 +34,13 @@ describe("nearestRestIndex", () => {
 
 describe("snapTarget", () => {
   it("returns the rest point when within threshold", () => {
-    expect(snapTarget(0.36)).toBe(0.34);
+    expect(snapTarget(0.32)).toBe(0.34);
     expect(snapTarget(0.97)).toBe(1);
+  });
+
+  it("does not pull back to a chapter rest already passed", () => {
+    expect(snapTarget(0.36)).toBeNull();
+    expect(snapTarget(0.68)).toBeNull();
   });
 
   it("returns null when far from any rest", () => {

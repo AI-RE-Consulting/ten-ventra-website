@@ -48,9 +48,10 @@ contain the terms people search for.
   - `MapCanvas` is loaded with `next/dynamic` (`ssr: false`), so mapbox-gl is
     its own chunk.
 - `src/components/home/HomeContent.tsx` (new): written sections in normal flow
-  after the track: what we do, how it works, who it is for, FAQ, contact.
-  It is `relative z-50` with a solid background because it slides up over the
-  journey's fixed overlays. Keep both if you restyle it.
+  rising over the end of the track: what we do, how it works, who it is for, FAQ, contact.
+  It is `relative z-50` because it rises over the journey's fixed overlays, and
+  its background runs from clear to solid so the first headline sits on the
+  globe. Keep both if you restyle it.
 - `src/components/journey/ContactOverlay.tsx`: a row of links to the content
   pages above the copyright line.
 - `src/components/journey/StaticFallback.tsx`: no longer owns `<main>` or the
@@ -89,8 +90,10 @@ Shared pieces are in `src/components/site/`.
 
 `src/data/content.ts` feeds the pages, the homepage sections, the JSON-LD, the
 sitemap and both llms files. `SUMMARY` is the one-paragraph description of the
-company and is reused verbatim everywhere, on purpose: assistants repeat the
-description they see most consistently.
+company and is reused verbatim (About page, FAQ, JSON-LD, both llms files), on
+purpose: assistants repeat the description they see most consistently. The
+visible homepage says the same thing shorter, in the "we" voice, so the page
+does not repeat one paragraph three times.
 
 `src/lib/seo.test.ts` guards title and description lengths, FAQ references,
 nav and sitemap coverage, canonical URLs and the two copy rules below.
@@ -114,7 +117,7 @@ Copy that was written from internal notes and has not been approved line by line
 1. The meta description in `src/config/site.ts` was rewritten. Confirm the wording.
 2. No pricing is published anywhere. Decide whether to add a pricing answer to the FAQ.
 3. "Four times a day" and "within a few hours" for new listings. Confirm both are safe to state.
-4. "A data team for firms without a data team" is used as the positioning line.
+4. "Your data team, built from scratch around your buy box." is used as the positioning line.
 5. The California page. Confirm it against the brain before promoting it.
    Removing it is one entry in `PAGES` and one slug in `NAV_SLUGS`.
 6. The About page names no people. Named founders would help credibility.

@@ -46,10 +46,9 @@ It prints one line per step, at 1440x900 and 390x844. Expected:
 | Step | Expected scroll position |
 | --- | --- |
 | near progress 0.33 | snaps to 0.34 of the track |
-| near progress 0.98 | snaps to the end of the track (contact) |
+| near progress 0.98 | snaps to the end of the track (globe, first written headline) |
 | past the track | stays where it was put; no snap back |
-| "Get in touch" in the nav | lands on the end of the track |
-| FAQ link on the contact screen | navigates to `/faq` |
+| FAQ link in the footer | navigates to `/faq` |
 
 All of these passed on 2026-12-05 with no console errors. Rebuild without the
 placeholder token afterwards. Stop any earlier `next start` first: a stale
