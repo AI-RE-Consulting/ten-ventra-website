@@ -3,6 +3,7 @@
 import { useImperativeHandle, useMemo, useRef } from "react";
 import type mapboxgl from "mapbox-gl";
 import { PROPERTIES } from "@/data/properties";
+import { rankDelay, rankProperties } from "./ChapterRail";
 
 export interface PinLayerHandle {
   update(map: mapboxgl.Map): void;
@@ -22,6 +23,8 @@ export default function PinLayer({
   ref: React.Ref<PinLayerHandle>;
 }) {
   const items = useMemo(() => PROPERTIES.filter((p) => p.kind === kind), [kind]);
+  // A pin lands with its row in the rail, so both are ordered by rank.
+  const rankOf = useMemo(() => new Map(rankProperties(items).map((p, i) => [p.id, i])), [items]);
   const els = useRef<(HTMLDivElement | null)[]>([]);
 
   useImperativeHandle(
@@ -41,72 +44,64 @@ export default function PinLayer({
 
   return (
     <div className="absolute inset-0 overflow-hidden">
-      {items.map((prop, i) => (
-        <div
-          key={prop.id}
-          ref={(el) => {
-            els.current[i] = el;
-          }}
-          className="absolute top-0 left-0 will-change-transform"
-        >
+      {items.map((prop, i) => {
+        const rank = rankOf.get(prop.id) ?? 0;
+        const selected = prop.id === selectedId;
+        return (
           <div
-            style={{ transitionDelay: active ? `${100 + i * 80}ms` : "0ms" }}
-            className={`-translate-x-1/2 -translate-y-1/2 transition-all duration-400 ${
-              active ? "scale-100 opacity-100" : "scale-0 opacity-0"
-            }`}
+            key={prop.id}
+            ref={(el) => {
+              els.current[i] = el;
+            }}
+            className={`absolute top-0 left-0 will-change-transform ${selected ? "z-10" : ""}`}
           >
-            {/* Padding widens the tap target; the negative margin cancels it in
-                layout so the pin's geometry (and its ping rings) stay put. */}
-            <button
-              type="button"
-              aria-label={`View ${prop.address}`}
-              onClick={() => onSelect?.(prop.id)}
-              className={`-m-3 block p-3 ${
-                active ? "pointer-events-auto cursor-pointer" : "pointer-events-none"
+            <div
+              style={{ transitionDelay: active ? `${rankDelay(rank)}ms` : "0ms" }}
+              className={`-translate-x-1/2 -translate-y-1/2 transition-[opacity,scale] duration-500 ease-spring ${
+                active ? "scale-100 opacity-100" : "scale-50 opacity-0"
               }`}
             >
-            <span className="relative block">
-              <span
-                className={`block rounded-full transition-all duration-300 ${
-                  prop.id === selectedId ? "h-3.5 w-3.5" : "h-2.5 w-2.5"
-                } ${
-                  prop.justListed
-                    ? "bg-accent shadow-[0_0_0_3px_rgba(224,52,43,0.3),0_0_16px_#e0342b]"
-                    : "bg-beacon shadow-[0_0_0_3px_rgba(51,225,68,0.25),0_0_16px_#33e144]"
-                }`}
-              />
-              {prop.id === selectedId && (
-                <span
-                  className={`absolute -inset-[7px] rounded-full border-2 ${
-                    prop.justListed ? "border-accent/90" : "border-beacon/90"
-                  }`}
-                />
-              )}
-              <span
-                className={`absolute -inset-1 animate-ping rounded-full border ${
-                  prop.justListed ? "border-accent/70" : "border-beacon/70"
-                }`}
-                style={{ animationDuration: prop.justListed ? "1.6s" : "2.6s" }}
-              />
-              <span
-                className={`absolute -inset-1 animate-ping rounded-full border ${
-                  prop.justListed ? "border-accent/70" : "border-beacon/70"
-                }`}
-                style={{
-                  animationDuration: prop.justListed ? "1.6s" : "2.6s",
-                  animationDelay: prop.justListed ? "0.8s" : "1.3s",
-                }}
-              />
-              {prop.justListed && (
-                <span className="absolute -top-6 left-1/2 -translate-x-1/2 rounded bg-accent px-1.5 py-0.5 text-[9px] leading-none font-semibold whitespace-nowrap text-white">
-                  Just listed
+              {/* Padding widens the tap target; the negative margin cancels it in
+                  layout so the pin's geometry (and its ping ring) stay put. */}
+              <button
+                type="button"
+                aria-label={`View ${prop.address}`}
+                onClick={() => onSelect?.(prop.id)}
+                className={`-m-4 block p-4 ${active ? "pointer-events-auto cursor-pointer" : "pointer-events-none"}`}
+              >
+                <span className="relative block">
+                  <span
+                    className={`block rounded-full shadow-[0_1px_5px_rgba(0,0,0,0.7)] ring-2 ring-white transition-[width,height] duration-300 ease-out-expo ${
+                      selected ? "h-4 w-4" : "h-3 w-3"
+                    } ${prop.justListed ? "bg-accent" : "bg-beacon"}`}
+                  />
+                  <span
+                    className={`absolute -inset-1.5 animate-ping rounded-full border ${
+                      prop.justListed ? "border-accent" : "border-beacon"
+                    } ${selected ? "opacity-90" : "opacity-45"}`}
+                    style={{ animationDuration: selected ? "2s" : "3.2s" }}
+                  />
+                  {prop.justListed && (
+                    <span className="absolute -top-7 left-1/2 -translate-x-1/2 rounded-full bg-accent px-2 py-[3px] text-[10px] leading-none font-semibold tracking-[0.04em] whitespace-nowrap text-white ring-1 ring-white/30">
+                      Just listed
+                    </span>
+                  )}
+                  {/* Ties the selected pin to its card in the rail. It sits on the
+                      rail's side of the pin, clear of the report panel. */}
+                  <span
+                    className={`glass-dark absolute top-1/2 right-full mr-2.5 -translate-y-1/2 rounded-md px-2 py-1 text-[11px] leading-none font-medium whitespace-nowrap text-paper transition-opacity duration-200 max-md:hidden ${
+                      selected ? "opacity-100 delay-150" : "opacity-0"
+                    }`}
+                  >
+                    <span className="mr-1.5 text-paper/55 tabular-nums">{String(rank + 1).padStart(2, "0")}</span>
+                    {prop.address}
+                  </span>
                 </span>
-              )}
-            </span>
-            </button>
+              </button>
+            </div>
           </div>
-        </div>
-      ))}
+        );
+      })}
     </div>
   );
 }

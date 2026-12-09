@@ -1,4 +1,4 @@
-export type ChapterId = "landing" | "offmarket" | "onmarket" | "contact";
+export type ChapterId = "landing" | "offmarket" | "onmarket" | "overview";
 
 export interface Chapter {
   id: ChapterId;
@@ -11,16 +11,19 @@ export interface Chapter {
 }
 
 export const CHAPTERS: Chapter[] = [
-  { id: "landing", rest: 0, range: [0, 0.105], theme: "dark" },
-  { id: "offmarket", rest: 0.34, range: [0.285, 0.47], theme: "dark" },
+  { id: "landing", rest: 0, range: [0, 0.08], theme: "dark" },
+  { id: "offmarket", rest: 0.34, range: [0.285, 0.44], theme: "dark" },
   { id: "onmarket", rest: 0.66, range: [0.615, 0.79], theme: "light" },
-  { id: "contact", rest: 1, range: [0.88, 1], theme: "light" },
+  // The journey ends back in space, where the written sections rise over the globe.
+  { id: "overview", rest: 1, range: [0.95, 1], theme: "dark" },
 ];
 
+// Light only around Phoenix: the journey starts and ends over dark space.
 export const THEME_FLIP_AT = 0.55;
+export const THEME_RETURN_AT = 0.82;
 
 export function themeAt(progress: number): "dark" | "light" {
-  return progress < THEME_FLIP_AT ? "dark" : "light";
+  return progress < THEME_FLIP_AT || progress >= THEME_RETURN_AT ? "dark" : "light";
 }
 
 export function nearestRestIndex(progress: number): number {
@@ -40,5 +43,8 @@ export function snapTarget(progress: number, threshold = 0.035, epsilon = 0.002)
   const rest = CHAPTERS[nearestRestIndex(progress)].rest;
   const dist = Math.abs(progress - rest);
   if (dist <= epsilon) return null; // already there
+  // The camera holds still for a stretch after each chapter rest, so pulling the
+  // scroll back to it would undo the visitor's scrolling for nothing on screen.
+  if (rest > 0 && rest < 1 && progress > rest) return null;
   return dist <= threshold ? rest : null;
 }

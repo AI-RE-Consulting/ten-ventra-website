@@ -51,7 +51,7 @@ export const PROPERTIES: Property[] = [
     ],
     scores: [
       { label: "Distress", value: 61, tone: "red" },
-      { label: "Buy-box", value: 94, tone: "green" },
+      { label: "Buy box", value: 94, tone: "green" },
     ],
     report: { src: "/reports/adu-3-75x140.svg", cta: "View SB-1211 feasibility report" },
   },
@@ -72,7 +72,7 @@ export const PROPERTIES: Property[] = [
     ],
     scores: [
       { label: "Distress", value: 44, tone: "red" },
-      { label: "Buy-box", value: 88, tone: "green" },
+      { label: "Buy box", value: 88, tone: "green" },
     ],
   },
   {
@@ -92,13 +92,13 @@ export const PROPERTIES: Property[] = [
     ],
     scores: [
       { label: "Distress", value: 72, tone: "red" },
-      { label: "Buy-box", value: 81, tone: "green" },
+      { label: "Buy box", value: 81, tone: "green" },
     ],
   },
   {
     id: "off-4",
     kind: "off",
-    lng: -118.2987,
+    lng: -118.3105,
     lat: 34.0317,
     address: "2536 S Normandie Ave",
     cityState: "Los Angeles, CA 90007",
@@ -112,7 +112,7 @@ export const PROPERTIES: Property[] = [
     ],
     scores: [
       { label: "Distress", value: 55, tone: "red" },
-      { label: "Buy-box", value: 90, tone: "green" },
+      { label: "Buy box", value: 90, tone: "green" },
     ],
   },
   // — On-market · central Phoenix single-family with HB 2720 ADU upside (fictional) —
@@ -132,7 +132,7 @@ export const PROPERTIES: Property[] = [
       { label: "HB 2720 ADU", value: "2 ADUs addable" },
       { label: "Listed", value: "9 days ago" },
     ],
-    scores: [{ label: "Buy-box", value: 91, tone: "green" }],
+    scores: [{ label: "Buy box", value: 91, tone: "green" }],
     report: { src: "/reports/adu-2-130x50.svg", cta: "View HB 2720 feasibility report" },
   },
   {
@@ -150,7 +150,7 @@ export const PROPERTIES: Property[] = [
       { label: "HB 2720 ADU", value: "2 ADUs addable" },
       { label: "Listed", value: "14 days ago" },
     ],
-    scores: [{ label: "Buy-box", value: 87, tone: "green" }],
+    scores: [{ label: "Buy box", value: 87, tone: "green" }],
   },
   {
     id: "on-3",
@@ -168,7 +168,7 @@ export const PROPERTIES: Property[] = [
       { label: "HB 2720 ADU", value: "2 ADUs addable" },
       { label: "Listed", value: "Today" },
     ],
-    scores: [{ label: "Buy-box", value: 83, tone: "green" }],
+    scores: [{ label: "Buy box", value: 83, tone: "green" }],
   },
   {
     id: "on-4",
@@ -186,7 +186,7 @@ export const PROPERTIES: Property[] = [
       { label: "HB 2720 ADU", value: "2 ADUs addable" },
       { label: "Listed", value: "2 days ago" },
     ],
-    scores: [{ label: "Buy-box", value: 78, tone: "green" }],
+    scores: [{ label: "Buy box", value: 78, tone: "green" }],
   },
 ];
 

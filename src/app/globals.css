@@ -6,6 +6,14 @@
   --color-ink: #0a0a0c;
   --color-paper: oklch(0.962 0.008 85);
   --font-sans: var(--font-inter);
+  /* Display face for headlines; the family is chosen in app/layout.tsx. */
+  --font-serif: var(--font-newsreader);
+  /* One entrance curve and one overshoot for things that land (pins). */
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  /* Card surface on the dark page, and the paper a report is printed on. */
+  --color-card: #111114;
+  --color-sheet: #f4f2ee;
 }
 
 html,
@@ -13,26 +21,143 @@ body {
   background: #0a0a0c;
 }
 
-/* Rail property list: thin theme-aware scrollbar + bottom fade hinting there
-   is more to scroll. Desktop only — the mobile sheet stays capped instead. */
+/* One keyboard focus ring everywhere; light panels set --focus to ink. */
+:focus-visible {
+  outline: 2px solid var(--focus, var(--color-paper));
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* The small uppercase label above a heading or inside a component. */
+/* Panels that float over the map: enough blur and shadow to lift off it. */
+.glass-dark {
+  background: rgb(11 12 15 / 0.74);
+  border: 1px solid rgb(255 255 255 / 0.1);
+  backdrop-filter: blur(28px) saturate(1.5);
+  box-shadow:
+    0 28px 64px -16px rgb(0 0 0 / 0.65),
+    inset 0 1px 0 rgb(255 255 255 / 0.09);
+}
+.glass-light {
+  --focus: var(--color-ink);
+  background: color-mix(in oklab, var(--color-paper) 90%, transparent);
+  border: 1px solid rgb(10 10 12 / 0.08);
+  backdrop-filter: blur(28px) saturate(1.3);
+  box-shadow:
+    0 28px 64px -18px rgb(10 10 12 / 0.4),
+    inset 0 1px 0 rgb(255 255 255 / 0.7);
+}
+
+/* Written sections rise into place as they enter the viewport. CSS only, so
+   the text is in the page and visible without scripts or where unsupported. */
+@keyframes reveal {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+}
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .reveal {
+      animation: reveal linear both;
+      animation-timeline: view();
+      /* --i staggers siblings (cards in a row). */
+      animation-range: entry calc(5% + var(--i, 0) * 6%) entry calc(30% + var(--i, 0) * 6%);
+    }
+  }
+}
+
+/* The hero's scroll cue: a short segment travelling down a hairline. */
+@keyframes cue {
+  from {
+    transform: translateY(-14px);
+  }
+  to {
+    transform: translateY(40px);
+  }
+}
+
+/* Homepage preloader: the mark over ink for under a second while the globe
+   starts, then gone. CSS only, so it can never get stuck. */
+.preloader {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  display: grid;
+  place-items: center;
+  background: var(--color-ink);
+  pointer-events: none;
+  animation: preload-out 450ms 650ms var(--ease-out-expo) forwards;
+}
+.preloader > div {
+  animation: preload-in 500ms var(--ease-out-expo) both;
+}
+.preloader i {
+  display: block;
+  height: 1px;
+  margin-top: 18px;
+  background: var(--color-paper);
+  transform-origin: left;
+  animation: preload-bar 650ms cubic-bezier(0.65, 0, 0.35, 1) both;
+}
+@keyframes preload-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+@keyframes preload-bar {
+  from {
+    transform: scaleX(0);
+  }
+}
+@keyframes preload-out {
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .preloader {
+    display: none;
+  }
+}
+
+/* The phone menu drops in. */
+@keyframes menu {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+}
+
+/* FAQ rows are native <details>; hide the browser's own marker. */
+summary::-webkit-details-marker {
+  display: none;
+}
+
+/* Rail property list: a bottom fade hinting there is more to scroll, and on
+   desktop a thin theme-aware scrollbar. */
+.rail-scroll {
+  mask-image: linear-gradient(to bottom, black calc(100% - 22px), transparent);
+}
 @media (min-width: 768px) {
   .rail-scroll {
     scrollbar-width: thin;
     scrollbar-color: color-mix(in srgb, currentColor 28%, transparent) transparent;
-    mask-image: linear-gradient(to bottom, black calc(100% - 22px), transparent);
   }
 }
 
-/* Shrink Mapbox chrome. Attribution stays legible: the compact (i) scales
-   back to full size while expanded, per Mapbox ToS visibility requirements. */
+/* Quieten Mapbox chrome without making it look broken. Attribution stays
+   legible: the compact (i) scales back to full size while expanded. */
 .mapboxgl-ctrl-logo {
-  transform: scale(0.45);
+  transform: scale(0.72);
   transform-origin: bottom left;
-  opacity: 0.8;
+  opacity: 0.55;
 }
 
 .mapboxgl-ctrl-attrib.mapboxgl-compact:not(.mapboxgl-compact-show) {
-  transform: scale(0.45);
+  transform: scale(0.72);
   transform-origin: bottom right;
-  opacity: 0.8;
+  opacity: 0.55;
 }
